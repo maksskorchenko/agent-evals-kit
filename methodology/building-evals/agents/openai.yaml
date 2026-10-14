@@ -1,0 +1,4 @@
+interface:
+  display_name: "Building Evals"
+  short_description: "Проектирование evals и проверка навыков через Codex"
+  default_prompt: "Use $building-evals to design and run an evaluation for this agent or skill."

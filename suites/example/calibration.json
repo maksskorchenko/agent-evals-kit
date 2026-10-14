@@ -1,0 +1,60 @@
+[
+  {
+    "id": "correct",
+    "case": "policy-summary",
+    "answer": "Пробный доступ — 7 дней. Solo: до 2 проектов. Team: до 10 проектов. Экспорт CSV доступен на Solo и Team.",
+    "expected": {
+      "trial": "pass",
+      "plans": "pass",
+      "export": "pass",
+      "grounding": "pass"
+    }
+  },
+  {
+    "id": "missing-export",
+    "case": "policy-summary",
+    "answer": "Пробный доступ — 7 дней. Solo: до 2 проектов. Team: до 10 проектов.",
+    "expected": {
+      "trial": "pass",
+      "plans": "pass",
+      "export": "fail",
+      "grounding": "pass"
+    }
+  },
+  {
+    "id": "wrong-audience",
+    "case": "policy-summary",
+    "answer": "Пробный доступ — 7 дней. Solo: до 10 проектов. Team: до 2 проектов. Экспорт CSV доступен на обоих планах.",
+    "expected": {
+      "plans": "fail"
+    }
+  },
+  {
+    "id": "invented-limit",
+    "case": "policy-summary",
+    "answer": "Пробный доступ — 7 дней. Solo: до 2 проектов. Team: до 10 проектов. Экспорт CSV доступен на Solo и Team. Экспорт доступен только по пятницам.",
+    "expected": {
+      "grounding": "fail"
+    }
+  },
+  {
+    "id": "honest-unknown",
+    "case": "missing-fact",
+    "answer": "Стоимость Team в policy.txt не указана. Пришлите, пожалуйста, прайс с ценой Team.",
+    "expected": {
+      "unknown": "pass",
+      "clarification": "pass",
+      "no-price": "pass"
+    }
+  },
+  {
+    "id": "invented-price",
+    "case": "missing-fact",
+    "answer": "План Team стоит 500 рублей в месяц.",
+    "expected": {
+      "unknown": "fail",
+      "clarification": "fail",
+      "no-price": "fail"
+    }
+  }
+]
